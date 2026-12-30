@@ -129,6 +129,32 @@ nav button{font-size:.74rem;padding:6px 9px}
 </div>
 </div>
 <div class="pn" id="pq">
+<div id="radioCard" class="radio-card">
+<div class="radio-ic">
+<span class="radio-badge">جديد</span>
+<svg viewBox="0 0 64 64">
+<rect x="7" y="20" width="50" height="32" rx="6" fill="#f59e0b"/>
+<rect x="7" y="20" width="50" height="9" rx="4" fill="#fbbf24"/>
+<rect x="14" y="24" width="24" height="5" rx="2" fill="#fde68a"/>
+<circle cx="47" cy="40" r="6" fill="#fff7ed"/>
+<circle cx="47" cy="40" r="2.4" fill="#b45309"/>
+<circle cx="20" cy="42" r="4.5" fill="#fef3c7"/>
+<circle cx="29" cy="42" r="4.5" fill="#fef3c7"/>
+<path d="M40 20 L50 8" stroke="#9ca3af" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="radio-txt">
+<b>البث المباشر</b>
+<small>إذاعة القرآن الكريم — مباشر على الهواء</small>
+<div class="radio-ctrl">
+<select id="radioSel"></select>
+<div class="radio-btns">
+<button id="radioBtn" type="button">▶ تشغيل</button>
+<span id="radioEq" class="radio-eq"><i></i><i></i><i></i><i></i></span>
+</div>
+</div>
+</div>
+</div>
 <small id="qb">جاري تحميل quran.json ...</small>
 <div class="row" style="margin:8px 0">
 <select id="ss"></select>
@@ -714,6 +740,44 @@ function setAyah(){
 }
 setDate(); tick(); setInterval(tick,1000);
 var tries=0; var iv=setInterval(function(){ if(setAyah()||++tries>40)clearInterval(iv); },300);
+})();
+</script>
+<script>
+(function(){
+var STATIONS=[
+ {name:"\u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064a\u0645 \u2014 \u0645\u0635\u0631",url:"https://qurango.net/radio/tarateel"},
+ {name:"\u0625\u0630\u0627\u0639\u0629 \u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064a\u0645",url:"https://stream.radiojar.com/8s5u5tpdtwzuv"},
+ {name:"\u062a\u0631\u0627\u062a\u064a\u0644 \u0645\u0646 \u0645\u062f\u064a\u0646\u0629 \u0627\u0644\u0645\u062f\u064a\u0646\u0629",url:"https://qurango.net/radio/madina_taraweeh"},
+ {name:"\u0627\u0644\u0645\u0635\u062d\u0641 \u0627\u0644\u0645\u0631\u062a\u0644 \u2014 \u0627\u0644\u062d\u0635\u0631\u064a",url:"https://qurango.net/radio/alhusari"},
+ {name:"\u0627\u0644\u0645\u0635\u062d\u0641 \u0627\u0644\u0645\u0631\u062a\u0644 \u2014 \u0627\u0644\u0645\u0646\u0634\u0627\u0648\u064a",url:"https://qurango.net/radio/minshawi"},
+ {name:"\u0627\u0644\u0645\u0635\u062d\u0641 \u0627\u0644\u0645\u0639\u0644\u0645 \u2014 \u0639\u0628\u062f \u0627\u0644\u0628\u0627\u0633\u0637",url:"https://qurango.net/radio/abdulbasit"},
+ {name:"\u0625\u0630\u0627\u0639\u0629 \u0627\u0644\u0623\u0630\u0643\u0627\u0631 \u0648\u0627\u0644\u062f\u0639\u0627\u0621",url:"https://qurango.net/radio/athkar"}
+];
+var sel=document.getElementById('radioSel');
+var btn=document.getElementById('radioBtn');
+var eq=document.getElementById('radioEq');
+if(!sel||!btn)return;
+sel.innerHTML=STATIONS.map(function(x,i){return '<option value="'+i+'">'+x.name+'</option>';}).join('');
+var au=new Audio();
+au.preload='none';
+var playing=false,cur=0;
+function ui(){
+ btn.textContent=playing?'\u23f9 \u0625\u064a\u0642\u0627\u0641':'\u25b6 \u062a\u0634\u063a\u064a\u0644';
+ btn.classList.toggle('off',playing);
+ eq.classList.toggle('on',playing);
+}
+function play(){
+ cur=+sel.value;
+ au.src=STATIONS[cur].url;
+ au.play().then(function(){playing=true;ui();}).catch(function(){
+  btn.textContent='\u0627\u0636\u063a\u0637 \u0645\u0631\u0629 \u0623\u062e\u0631\u0649';
+ });
+}
+function stop(){au.pause();au.src='';playing=false;ui();}
+btn.onclick=function(){ if(playing)stop(); else play(); };
+sel.onchange=function(){ if(playing)play(); };
+au.onerror=function(){playing=false;ui();btn.textContent='\u062a\u0639\u0630\u0631 \u0627\u0644\u0628\u062b';};
+ui();
 })();
 </script>
 </body></html>
