@@ -214,12 +214,19 @@ var sel=document.getElementById('tbPhrase');
 if(sel){sel.innerHTML=P.map(function(x,i){return '<option value="'+i+'">'+x+'</option>';}).join('');sel.style.width='100%';}
 })();
 </script>
+
 <script id="hijriJs">
 (function(){
+function pad(n){return String(n).padStart(2,'0');}
 var d=new Date();
 var g='',h='';
 try{g=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}catch(e){}
-try{h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(d)+' هـ';}catch(e){}
+try{
+ var parts=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).formatToParts(d);
+ var day='',mon='',yr='';
+ parts.forEach(function(p){if(p.type==='day')day=p.value;if(p.type==='month')mon=p.value;if(p.type==='year')yr=p.value;});
+ h=(day?day+' ':'')+(mon?mon+' ':'')+(yr?yr+' هـ':'');
+}catch(e){}
 var el=document.getElementById('hijriDate');
 if(el)el.textContent=(h?h+' • ':'')+g;
 })();
