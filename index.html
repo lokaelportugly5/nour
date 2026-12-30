@@ -232,5 +232,30 @@ var el=document.getElementById('hijriDate');
 if(el)el.textContent=(h?h+' • ':'')+g;
 })();
 </script>
+<script id="autoReload">
+(function(){
+var current=null;
+function check(){
+ fetch('sw.js?_='+Date.now(),{cache:'no-store'})
+ .then(function(r){return r.text();})
+ .then(function(t){
+  var m=t.match(/nour-v[0-9]+/);
+  if(!m)return;
+  if(current===null){current=m[0];return;}
+  if(m[0]!==current){
+   current=m[0];
+   if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){
+    navigator.serviceWorker.getRegistration().then(function(reg){
+     if(reg)reg.update();
+    });
+   }
+   setTimeout(function(){location.reload();},1500);
+  }
+ }).catch(function(){});
+}
+check();
+setInterval(check,60000);
+})();
+</script>
 </body>
 </html>
