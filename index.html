@@ -43,7 +43,7 @@ small{color:#93a89c}
 <div class="pn on" id="phome">
 <div class="home-head">
 <div style="font-weight:800">نور ✦<div id="hijriDate" style="font-size:.75rem;color:#ffe9b8;margin-top:2px"></div></div>
-<div id="homeDate" style="font-size:.78rem;color:#ffe9b8"></div>
+<div id="homeDateOld" style="display:none" style="font-size:.78rem;color:#ffe9b8"></div>
 <div id="hhLabel" style="margin-top:6px">المتبقي على الصلاة</div>
 <div class="hh-count" id="hhCount">--:--:--</div>
 <div style="margin-top:4px">📍 الإسكندرية، مصر</div>
@@ -215,9 +215,9 @@ if(sel){sel.innerHTML=P.map(function(x,i){return '<option value="'+i+'">'+x+'</o
 })();
 </script>
 
+
 <script id="hijriJs">
 (function(){
-function pad(n){return String(n).padStart(2,'0');}
 var d=new Date();
 var g='',h='';
 try{g=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}catch(e){}
