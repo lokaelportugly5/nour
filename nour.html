@@ -51,6 +51,34 @@ audio,video,img,canvas,svg{max-width:100%}
 #splash.hide{opacity:0;pointer-events:none}
 @keyframes spPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
 </style>
+<style id="homeStyle">
+#phome{color:#eaf3ee}
+#phome .home-hero{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 10px;flex-wrap:wrap}
+#phome .hh-greet{font-size:1.55rem;font-weight:800;color:#eaf3ee}
+#phome .hh-date{font-size:.78rem;color:#93a89c}
+#phome .prayer-big{background:linear-gradient(160deg,#0f4a34,#0a2c20);border:1px solid #1f6b4b;border-radius:20px;padding:18px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#phome .pb-city{color:#8fd3b0;font-size:.85rem;text-align:left}
+#phome .pb-label{color:#e0b84a;font-size:1.45rem;font-weight:800;text-align:center;margin-top:6px}
+#phome .pb-count{color:#e0b84a;font-size:2.1rem;font-weight:800;text-align:center;direction:ltr;letter-spacing:1px}
+#phome .pb-time{color:#e0b84a;font-size:1.55rem;font-weight:800;text-align:center}
+#phome .pb-btn{display:block;margin:8px auto 0;background:transparent;border:0;color:#93a89c;font-family:inherit;font-size:.85rem}
+#phome .h-sec-title{color:#e0b84a;font-weight:800;font-size:1.1rem;margin:18px 0 8px}
+#phome .short-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#phome .short{background:#0f2119;border:1px solid #1f2e27;border-radius:14px;padding:12px 4px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#eaf3ee;font-family:inherit}
+#phome .short .si{font-size:1.7rem}
+#phome .short b{font-size:.82rem}
+#phome .ayah-day{background:#0f2119;border:1px solid #1f2e27;border-radius:16px;padding:18px;text-align:center}
+#phome .ad-text{font-family:serif;font-size:1.45rem;line-height:2.2;color:#eaf3ee}
+#phome .ad-ref{color:#e0b84a;font-size:.85rem;margin-top:8px}
+#phome .lib-list{display:flex;flex-direction:column;gap:8px}
+#phome .lib{display:flex;align-items:center;gap:12px;background:#0f2119;border:1px solid #1f2e27;border-radius:14px;padding:14px;color:#eaf3ee;font-family:inherit;text-align:right;width:100%}
+#phome .lib .li{font-size:1.6rem}
+#phome .lib div{flex:1;min-width:0}
+#phome .lib b{display:block;font-size:1rem}
+#phome .lib small{color:#93a89c;font-size:.78rem}
+#phome .lib .chev{color:#93a89c;font-size:1.2rem}
+nav button{font-size:.74rem;padding:6px 9px}
+</style>
 </head><body>
 <div id="splash">
 <img src="nour.png" alt="نور" onerror="this.src='icon-512.png'">
@@ -63,15 +91,44 @@ audio,video,img,canvas,svg{max-width:100%}
 <a href="nour.png" download="نور.png" style="display:inline-block;background:#18241f;border:1px solid #1f2e27;color:#34d399;border-radius:8px;padding:6px 12px;font-size:.82rem;text-decoration:none">تحميل صورة التطبيق</a>
 </div>
 <nav>
-<button class="on" data-t="q">القرآن</button>
+<button class="on" data-t="home">الرئيسية</button>
+<button data-t="q">القرآن</button>
 <button data-t="h">أحاديث</button>
 <button data-t="z">أذكار</button>
-<button data-t="p">الصلاة والقبلة</button>
-
 <button data-t="s">المسبحة</button>
+<button data-t="p">الصلاة والقبلة</button>
 </nav>
 
-<div class="pn on" id="pq">
+<div class="pn on" id="phome">
+<div class="home-hero">
+<div class="hh-greet">السلام عليكم</div>
+<div class="hh-date" id="homeDate"></div>
+</div>
+<div class="prayer-big">
+<div class="pb-city" id="pbCity">الإسكندرية</div>
+<div class="pb-label" id="pbLabel">...</div>
+<div class="pb-count" id="pbCount">--:--:--</div>
+<div class="pb-time" id="pbTime">--:--</div>
+<button class="pb-btn" onclick="goTab('p')">عرض المواقيت والأذان ‹</button>
+</div>
+<div class="h-sec-title">اختصارات</div>
+<div class="short-grid">
+<button class="short" onclick="goTab('q')"><span class="si">📖</span><b>المصحف</b></button>
+<button class="short" onclick="goTab('p')"><span class="si">🧭</span><b>القبلة</b></button>
+<button class="short" onclick="goTab('s')"><span class="si">📿</span><b>المسبحة</b></button>
+<button class="short" onclick="goTab('z')"><span class="si">🤲</span><b>الأذكار</b></button>
+</div>
+<div class="h-sec-title">آية اليوم</div>
+<div class="ayah-day"><div id="homeAyah" class="ad-text">...</div><div id="homeAyahRef" class="ad-ref"></div></div>
+<div class="h-sec-title">من المكتبة</div>
+<div class="lib-list">
+<button class="lib" onclick="goTab('h')"><span class="li">🕌</span><div><b>الأحاديث النبوية</b><small>مختارات من الصحيحين</small></div><span class="chev">‹</span></button>
+<button class="lib" onclick="goTab('z')"><span class="li">📜</span><div><b>الأذكار والأدعية</b><small>صباح ومساء وبعد الصلاة</small></div><span class="chev">‹</span></button>
+<button class="lib" onclick="goTab('q')"><span class="li">📚</span><div><b>المصحف الشريف</b><small>١١٤ سورة كاملة</small></div><span class="chev">‹</span></button>
+<button class="lib" onclick="goTab('s')"><span class="li">✨</span><div><b>المسبحة الإلكترونية</b><small>33 / 99 / 100</small></div><span class="chev">‹</span></button>
+</div>
+</div>
+<div class="pn" id="pq">
 <small id="qb">جاري تحميل quran.json ...</small>
 <div class="row" style="margin:8px 0">
 <select id="ss"></select>
@@ -613,6 +670,50 @@ draw();
  setTimeout(hide,1900);
  sp.addEventListener('click',hide);
  sp.addEventListener('touchstart',hide,{passive:true});
+})();
+</script>
+<script id="homeJs">
+function goTab(t){var b=document.querySelector('nav button[data-t="'+t+'"]');if(b)b.click();}
+(function(){
+var PAD=function(n){return String(n).padStart(2,'0');};
+var toMins=function(t){var a=(t||'0:0').split(':').map(Number);return a[0]*60+a[1];};
+var to12=function(t){var a=(t||'00:00').split(':').map(Number);var h=a[0],m=a[1];var p=h>=12?'م':'ص';var h12=h%12||12;return h12+':'+PAD(m)+' '+p;};
+var ORDER=[['Fajr','الفجر'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+var DEF={'Fajr':'05:25','Dhuhr':'12:03','Asr':'14:42','Maghrib':'17:06','Isha':'18:27'};
+function tick(){
+ var pt=(typeof PT!=='undefined'&&PT)?PT:DEF;
+ var now=new Date();
+ var cur=now.getHours()*60+now.getMinutes()+now.getSeconds()/60;
+ var next=null;
+ for(var i=0;i<ORDER.length;i++){var k=ORDER[i][0],nm=ORDER[i][1],m=toMins(pt[k]);if(m>cur){next={k:k,nm:nm,m:m};break;}}
+ if(!next){next={k:'Fajr',nm:'الفجر',m:toMins(pt['Fajr'])+1440};}
+ var diff=Math.max(0,(next.m-cur)*60);
+ var h=Math.floor(diff/3600),mm=Math.floor((diff%3600)/60),ss=Math.floor(diff%60);
+ var l=document.getElementById('pbLabel'); if(l)l.textContent='باقي على '+next.nm;
+ var c=document.getElementById('pbCount'); if(c)c.textContent=PAD(h)+':'+PAD(mm)+':'+PAD(ss);
+ var tm=document.getElementById('pbTime'); if(tm)tm.textContent=to12(pt[next.k]);
+ var cb=document.getElementById('cb'); var city=document.getElementById('pbCity');
+ if(cb&&city&&cb.textContent){var v=cb.textContent.split('—')[0].trim(); if(v)city.textContent=v;}
+}
+function setDate(){
+ var d=new Date(); var g='',h='';
+ try{g=d.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'});}catch(e){}
+ try{h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{day:'numeric',month:'long',year:'numeric'}).format(d)+' هـ';}catch(e){}
+ var el=document.getElementById('homeDate'); if(el)el.textContent=(g?g+' • ':'')+h;
+}
+var AYAT=[[2,153],[65,2],[94,5],[20,114],[13,28],[57,4],[2,201],[7,56]];
+function setAyah(){
+ if(typeof Q==='undefined'||!Q||!Q.data||!Q.data.surahs)return false;
+ var d=new Date(); var doy=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
+ var pick=AYAT[doy%AYAT.length];
+ var su=Q.data.surahs.find(function(x){return x.number===pick[0];});
+ if(!su||!su.ayahs||!su.ayahs[pick[1]-1])return false;
+ var t=document.getElementById('homeAyah'); if(t)t.textContent=su.ayahs[pick[1]-1].text;
+ var r=document.getElementById('homeAyahRef'); if(r)r.textContent='سورة '+su.name+' • الآية '+pick[1];
+ return true;
+}
+setDate(); tick(); setInterval(tick,1000);
+var tries=0; var iv=setInterval(function(){ if(setAyah()||++tries>40)clearInterval(iv); },300);
 })();
 </script>
 </body></html>
