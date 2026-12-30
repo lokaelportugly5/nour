@@ -79,6 +79,19 @@ audio,video,img,canvas,svg{max-width:100%}
 #phome .lib .chev{color:#93a89c;font-size:1.2rem}
 nav button{font-size:.74rem;padding:6px 9px}
 </style>
+<style id="ruqyahCss">
+#ruqyahSection{margin-top:34px;padding-top:24px;border-top:1px solid #1f2e27}
+#ruqyahSection h2{color:#fbbf24;font-size:1.45rem;margin-bottom:6px}
+.rq-sub{color:#93a89c;font-size:.9rem;margin-bottom:14px}
+.rq-card{background:#121b18;border:1px solid #1f2e27;border-radius:14px;padding:16px;margin-bottom:12px}
+.rq-card b{display:block;color:#34d399;font-size:1.05rem;margin-bottom:6px}
+.rq-controls{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.rq-controls select{flex:1;min-width:0;width:100%}
+.rq-controls button{background:#34d399;color:#06231a;border:0;border-radius:8px;padding:9px 16px;font-weight:700;font-family:inherit;cursor:pointer}
+.rq-controls button.g{background:#18241f;color:#93a89c;border:1px solid #1f2e27}
+.rq-player{width:100%;margin-top:8px}
+.rq-note{color:#93a89c;font-size:.8rem;display:block;margin-top:6px}
+</style>
 </head><body>
 <div id="splash">
 <img src="nour.png" alt="نور" onerror="this.src='icon-512.png'">
@@ -95,6 +108,7 @@ nav button{font-size:.74rem;padding:6px 9px}
 <button data-t="q">القرآن</button>
 <button data-t="h">أحاديث</button>
 <button data-t="z">أذكار</button>
+<button data-t="r">الرقية</button>
 <button data-t="s">المسبحة</button>
 <button data-t="p">الصلاة والقبلة</button>
 </nav>
@@ -126,6 +140,7 @@ nav button{font-size:.74rem;padding:6px 9px}
 <button class="lib" onclick="goTab('z')"><span class="li">📜</span><div><b>الأذكار والأدعية</b><small>صباح ومساء وبعد الصلاة</small></div><span class="chev">‹</span></button>
 <button class="lib" onclick="goTab('q')"><span class="li">📚</span><div><b>المصحف الشريف</b><small>١١٤ سورة كاملة</small></div><span class="chev">‹</span></button>
 <button class="lib" onclick="goTab('s')"><span class="li">✨</span><div><b>المسبحة الإلكترونية</b><small>33 / 99 / 100</small></div><span class="chev">‹</span></button>
+<button class="lib" id="ruqBtn" onclick="goTab('r')"><span class="li">📿</span><div><b>الرقية الشرعية</b><small>استمع لها بأصوات نخبة من المشايخ</small></div><span class="chev">‹</span></button>
 </div>
 </div>
 <div class="pn" id="pq">
@@ -190,6 +205,20 @@ nav button{font-size:.74rem;padding:6px 9px}
 <div class="pn" id="ph"><div id="hbox"></div></div>
 <div class="pn" id="pz"><div id="zbox"></div></div>
 
+<div class="pn" id="pr">
+<h2>الرقية الشرعية</h2>
+<p class="rq-sub">استمع للرقية الشرعية بأصوات نخبة من المشايخ — تعمل بالبث المباشر</p>
+<div class="rq-card">
+<b>اختر الشيخ للرقية الشرعية</b>
+<div class="rq-controls"><select id="rqReciter"></select></div>
+<div class="rq-controls">
+<button id="rqPlay" type="button">▶ تشغيل الرقية</button>
+<button class="g" id="rqStop" type="button">⏹ إيقاف</button>
+</div>
+<audio id="rqAudio" class="rq-player" controls preload="none"></audio>
+<small id="rqNote" class="rq-note">اختر شيخاً ثم اضغط تشغيل</small>
+</div>
+</div>
 <div class="pn" id="ps">
 <h2>المسبحة</h2>
 <div class="card">
@@ -778,6 +807,55 @@ btn.onclick=function(){ if(playing)stop(); else play(); };
 sel.onchange=function(){ if(playing)play(); };
 au.onerror=function(){playing=false;ui();btn.textContent='\u062a\u0639\u0630\u0631 \u0627\u0644\u0628\u062b';};
 ui();
+})();
+</script>
+
+<script id="ruqyahJs">
+(function(){
+var SHEIKHS=[
+ {name:"مشاري راشد العفاسي",url:"https://server8.mp3quran.net/afs/ruqyah.mp3"},
+ {name:"محمد صديق المنشاوي",url:"https://server10.mp3quran.net/minsh/ruqyah.mp3"},
+ {name:"محمود خليل الحصري",url:"https://server13.mp3quran.net/husr/ruqyah.mp3"},
+ {name:"عبد الباسط عبد الصمد",url:"https://server7.mp3quran.net/basit/ruqyah.mp3"},
+ {name:"عبد الرحمن السديس",url:"https://server11.mp3quran.net/sds/ruqyah.mp3"},
+ {name:"سعود الشريم",url:"https://server7.mp3quran.net/shur/ruqyah.mp3"},
+ {name:"ماهر المعيقلي",url:"https://server12.mp3quran.net/maher/ruqyah.mp3"},
+ {name:"أحمد النفيس",url:"https://server8.mp3quran.net/ahmad_nufais/ruqyah.mp3"},
+ {name:"يasser الدوسري",url:"https://server11.mp3quran.net/yasser/ruqyah.mp3"},
+ {name:"أبو بكر الشاطري",url:"https://server11.mp3quran.net/shatri/ruqyah.mp3"}
+];
+var sel=document.getElementById('rqReciter');
+var playBtn=document.getElementById('rqPlay');
+var stopBtn=document.getElementById('rqStop');
+var au=document.getElementById('rqAudio');
+var note=document.getElementById('rqNote');
+if(!sel||!playBtn||!au)return;
+
+sel.innerHTML=SHEIKHS.map(function(x,i){return '<option value="'+i+'">'+x.name+'</option>';}).join('');
+
+playBtn.onclick=function(){
+ var i=+sel.value;if(!SHEIKHS[i])return;
+ au.src=SHEIKHS[i].url;
+ au.play().then(function(){
+  if(note)note.textContent='🔊 يتم تشغيل الرقية بصوت: '+SHEIKHS[i].name;
+ }).catch(function(){
+  if(note)note.textContent='اضغط تشغيل مرة أخرى لبدء الصوت';
+ });
+};
+stopBtn.onclick=function(){au.pause();au.currentTime=0;if(note)note.textContent='⏹ تم إيقاف الرقية';};
+sel.onchange=function(){
+ if(au.src && !au.paused){
+  var i=+sel.value;au.src=SHEIKHS[i].url;au.play().catch(function(){});
+ }
+};
+au.onerror=function(){
+ var i=+sel.value;
+ if(i>=0 && SHEIKHS[i]){
+  var alt=SHEIKHS[i].url.replace('ruqyah.mp3','ruqyah/ruqyah.mp3');
+  if(au.src!==alt){au.src=alt;au.play().catch(function(){});}
+  else if(note) note.textContent='تعذر تحميل صوت الشيخ — جرب شيخاً آخر';
+ }
+};
 })();
 </script>
 </body></html>

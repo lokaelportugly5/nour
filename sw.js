@@ -1,4 +1,4 @@
-const CACHE='nour-v25';
+const CACHE='nour-v28';
 const ASSETS=['./nour.html','./quran.json','./adhan.mp3','./manifest.json','./icon-192.png','./icon-512.png','./icon-180.png','./nour.png'];
 
 self.addEventListener('install',e=>{
