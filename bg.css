@@ -1,0 +1,12 @@
+body{
+ background-color:#0b3b24!important;
+ background-image:
+  linear-gradient(rgba(6,28,17,.82),rgba(6,28,17,.88)),
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><rect width='120' height='120' fill='%230b3b24'/><path d='M60 10 L110 60 L60 110 L10 60 Z' fill='none' stroke='%23d4af37' stroke-opacity='0.25'/><circle cx='60' cy='60' r='18' fill='none' stroke='%23d4af37' stroke-opacity='0.25'/><path d='M0 0 L120 120 M120 0 L0 120' stroke='%23d4af37' stroke-opacity='0.12'/></svg>")!important;
+ background-size:120px 120px!important;
+ border:8px solid #d4af37;
+ border-radius:0;
+}
+.w{border:2px solid #d4af37;border-radius:16px;padding:12px;background:rgba(7,16,13,.72)}
+.card{background:rgba(18,27,24,.85)!important;border:1px solid #d4af3766!important}
+.home-head{border:2px solid #d4af37;box-shadow:0 8px 22px rgba(0,0,0,.5)}
