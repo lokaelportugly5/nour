@@ -1,0 +1,51 @@
+window.REC=[
+{n:'محمد صديق المنشاوي',s:'https://server10.mp3quran.net/minsh/'},
+{n:'محمد صديق المنشاوي (مجود)',s:'https://server10.mp3quran.net/minsh_mjwd/'},
+{n:'عبد الباسط عبد الصمد',s:'https://server7.mp3quran.net/basit/'},
+{n:'عبد الباسط (مجود)',s:'https://server7.mp3quran.net/basit_mjwd/'},
+{n:'محمود خليل الحصري',s:'https://server13.mp3quran.net/husr/'},
+{n:'الحصري (مجود)',s:'https://server13.mp3quran.net/husr_mjwd/'},
+{n:'محمد محمود الليثي',s:'https://server6.mp3quran.net/laithi/'},
+{n:'محمد رفعت',s:'https://server12.mp3quran.net/refat/'},
+{n:'مصطفى إسماعيل',s:'https://server8.mp3quran.net/mustafa/'},
+{n:'محمود علي البنا',s:'https://server8.mp3quran.net/banna/'},
+{n:'أبو بكر الشاطري',s:'https://server11.mp3quran.net/shatri/'},
+{n:'ماهر المعيقلي',s:'https://server12.mp3quran.net/maher/'},
+{n:'عبد الرحمن السديس',s:'https://server11.mp3quran.net/sds/'},
+{n:'سعود الشريم',s:'https://server7.mp3quran.net/shur/'},
+{n:'مشاري راشد العفاسي',s:'https://server8.mp3quran.net/afs/'},
+{n:'أحمد النفيس',s:'https://server8.mp3quran.net/ahmad_nufais/'},
+{n:'يوسف الدوسري',s:'https://server11.mp3quran.net/yasser/'},
+{n:'علي جابر',s:'https://server11.mp3quran.net/ali/'},
+{n:'ناصر القطامي',s:'https://server6.mp3quran.net/qtm/'},
+{n:'محمد أيوب',s:'https://server8.mp3quran.net/ayyub/'},
+{n:'أحمد العجمي',s:'https://server10.mp3quran.net/ajm/'},
+{n:'خالد الجليل',s:'https://server10.mp3quran.net/jleel/'}
+];
+window.RUQ=[
+{n:'مشاري راشد العفاسي',u:'https://server8.mp3quran.net/afs/ruqyah.mp3'},
+{n:'محمد صديق المنشاوي',u:'https://server10.mp3quran.net/minsh/ruqyah.mp3'},
+{n:'محمود خليل الحصري',u:'https://server13.mp3quran.net/husr/ruqyah.mp3'},
+{n:'عبد الباسط عبد الصمد',u:'https://server7.mp3quran.net/basit/ruqyah.mp3'},
+{n:'عبد الرحمن السديس',u:'https://server11.mp3quran.net/sds/ruqyah.mp3'},
+{n:'سعود الشريم',u:'https://server7.mp3quran.net/shur/ruqyah.mp3'},
+{n:'ماهر المعيقلي',u:'https://server12.mp3quran.net/maher/ruqyah.mp3'},
+{n:'أحمد النفيس',u:'https://server8.mp3quran.net/ahmad_nufais/ruqyah.mp3'},
+{n:'محمد رفعت',u:'https://server12.mp3quran.net/refat/ruqyah.mp3'},
+{n:'مصطفى إسماعيل',u:'https://server8.mp3quran.net/mustafa/ruqyah.mp3'},
+{n:'محمود علي البنا',u:'https://server8.mp3quran.net/banna/ruqyah.mp3'}
+];
+window.RADIO=[
+{n:'إذاعة القرآن الكريم',u:'https://qurango.net/radio/tarateel'},
+{n:'المنشاوي',u:'https://qurango.net/radio/minshawi'},
+{n:'الحصري',u:'https://qurango.net/radio/alhusari'},
+{n:'عبد الباسط',u:'https://qurango.net/radio/abdulbasit'},
+{n:'محمد رفعت',u:'https://qurango.net/radio/mohamed_refaat'},
+{n:'مصطفى إسماعيل',u:'https://qurango.net/radio/mustafa_ismail'},
+{n:'المنشاوي (مجود)',u:'https://qurango.net/radio/minshawi_mojawad'},
+{n:'الحصري (مجود)',u:'https://qurango.net/radio/alhusari_mojawad'},
+{n:'الشريم',u:'https://qurango.net/radio/shuraim'},
+{n:'السديس',u:'https://qurango.net/radio/sudais'},
+{n:'العفاسي',u:'https://qurango.net/radio/afasy'},
+{n:'أذكار ودعاء',u:'https://qurango.net/radio/athkar'}
+];
