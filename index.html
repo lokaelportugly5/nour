@@ -355,5 +355,50 @@ setInterval(refresh,3600000);
 window.refreshDaily=refresh;
 })();
 </script>
+<script id="moadiTimes">
+(function(){
+var API='https://api.aladhan.com/v1/timings?latitude=';
+var KEY='nour_moadi_pos';
+function pad(n){return String(n).padStart(2,'0');}
+function f24(t){var s=(t||'').split(' ')[0];var m=s.match(/^(\d{1,2}):(\d{2})/);return m?pad(+m[1])+':'+m[2]:s;}
+function f12(t){var a=f24(t).split(':').map(Number);return (a[0]%12||12)+':'+pad(a[1])+' '+(a[0]>=12?'م':'ص');}
+function toMins(t){var a=f24(t).split(':').map(Number);return a[0]*60+a[1];}
+function fmt(m){m=((Math.round(m)%1440)+1440)%1440;return f12(pad(Math.floor(m/60))+':'+pad(m%60));}
+function apply(t,label){
+ window.PT={Fajr:t.Fajr,Sunrise:t.Sunrise,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha};
+ var OR=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+ var strip=document.getElementById('strip');
+ if(strip)strip.innerHTML=OR.map(function(o){return '<div class="st"><small>'+o[1]+'</small><b>'+f12(window.PT[o[0]])+'</b></div>';}).join('');
+ var ish=toMins(window.PT.Isha),faj=toMins(window.PT.Fajr);
+ var night=(faj>ish?faj-ish:faj+1440-ish);
+ var mn=document.getElementById('midNight');if(mn)mn.textContent=fmt(ish+night/2);
+ var lt=document.getElementById('lastThird');if(lt)lt.textContent=fmt(ish+night*2/3);
+ var cb=document.getElementById('cb');if(cb)cb.textContent=label;
+ var hc=document.getElementById('hhCity');if(hc)hc.textContent=label;
+ if(typeof tick==='function')tick();
+}
+function get(lat,lon,label){
+ fetch(API+lat+'&longitude='+lon+'&method=5')
+ .then(function(r){return r.json();})
+ .then(function(d){
+  if(!d||!d.data)return;
+  var t=d.data.timings;
+  apply(t,label||'موقعك');
+  try{localStorage.setItem(KEY,JSON.stringify({lat:lat,lon:lon,label:label||'موقعك'}));}catch(e){}
+ }).catch(function(){});
+}
+function locate(){
+ if(!navigator.geolocation){get(30.0444,31.2357,'القاهرة');return;}
+ navigator.geolocation.getCurrentPosition(function(p){
+  get(p.coords.latitude,p.coords.longitude,'موقعك');
+ },function(){
+  try{var s=JSON.parse(localStorage.getItem(KEY));if(s)get(s.lat,s.lon,s.label);else get(30.0444,31.2357,'القاهرة');}catch(e){get(30.0444,31.2357,'القاهرة');}
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+}
+window.locateMoadi=locate;
+try{var s=JSON.parse(localStorage.getItem(KEY));if(s)get(s.lat,s.lon,s.label);else locate();}catch(e){locate();}
+setInterval(locate,3600000);
+})();
+</script>
 </body>
 </html>
