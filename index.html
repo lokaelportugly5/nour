@@ -400,5 +400,61 @@ try{var s=JSON.parse(localStorage.getItem(KEY));if(s)get(s.lat,s.lon,s.label);el
 setInterval(locate,3600000);
 })();
 </script>
+<script id="moadiDaily">
+(function(){
+var KEY='nour_moadi_daily';
+var CITY={lat:31.2001,lon:29.9187,label:'الإسكندرية، مصر'};
+function pad(n){return String(n).padStart(2,'0');}
+function f24(t){var s=(t||'').split(' ')[0];var m=s.match(/^(\d{1,2}):(\d{2})/);return m?pad(+m[1])+':'+m[2]:s;}
+function f12(t){var a=f24(t).split(':').map(Number);return (a[0]%12||12)+':'+pad(a[1])+' '+(a[0]>=12?'م':'ص');}
+function toMins(t){var a=f24(t).split(':').map(Number);return a[0]*60+a[1];}
+function fmt(m){m=((Math.round(m)%1440)+1440)%1440;return f12(pad(Math.floor(m/60))+':'+pad(m%60));}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function apply(t,label){
+ window.PT={Fajr:t.Fajr,Sunrise:t.Sunrise,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha};
+ var OR=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+ var strip=document.getElementById('strip');
+ if(strip)strip.innerHTML=OR.map(function(o){return '<div class="st"><small>'+o[1]+'</small><b>'+f12(window.PT[o[0]])+'</b></div>';}).join('');
+ var ish=toMins(window.PT.Isha),faj=toMins(window.PT.Fajr);
+ var night=(faj>ish?faj-ish:faj+1440-ish);
+ var mn=document.getElementById('midNight');if(mn)mn.textContent=fmt(ish+night/2);
+ var lt=document.getElementById('lastThird');if(lt)lt.textContent=fmt(ish+night*2/3);
+ var cb=document.getElementById('cb');if(cb)cb.textContent=label;
+ var hc=document.getElementById('hhCity');if(hc)hc.textContent=label;
+ if(typeof tick==='function')tick();
+}
+function fetchTimes(lat,lon,label){
+ fetch('https://api.aladhan.com/v1/timings?latitude='+lat+'&longitude='+lon+'&method=5')
+ .then(function(r){return r.json();})
+ .then(function(d){
+  if(!d||!d.data)return;
+  var t=d.data.timings;
+  var times={Fajr:t.Fajr,Sunrise:t.Sunrise,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha};
+  apply(times,label);
+  try{localStorage.setItem(KEY,JSON.stringify({date:today(),times:times,label:label}));}catch(e){}
+ }).catch(function(){});
+}
+function run(){
+ var saved=null;
+ try{saved=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+ if(saved&&saved.date===today()){
+  apply(saved.times,saved.label);
+ }else{
+  fetchTimes(CITY.lat,CITY.lon,CITY.label);
+ }
+ if(!navigator.geolocation)return;
+ navigator.geolocation.getCurrentPosition(function(p){
+  fetchTimes(p.coords.latitude,p.coords.longitude,'موقعك');
+ },function(){});
+}
+window.fetchMoadi=run;
+run();
+setInterval(function(){
+ var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY));}catch(e){}
+ if(!saved||saved.date!==today())run();
+},60000);
+setInterval(run,3600000);
+})();
+</script>
 </body>
 </html>
