@@ -303,5 +303,57 @@ try{var saved=JSON.parse(localStorage.getItem(KEY));if(saved)getTimings(saved.la
 setInterval(locate,900000);
 })();
 </script>
+<script id="dailyTimes">
+(function(){
+var KEY='nour_daily_times';
+var LAST='nour_last_day';
+var DEFAULT={Fajr:'05:25',Sunrise:'06:49',Dhuhr:'12:03',Asr:'14:42',Maghrib:'17:06',Isha:'18:27'};
+function pad(n){return String(n).padStart(2,'0');}
+function f24(t){var s=(t||'').split(' ')[0];var m=s.match(/^(\d{1,2}):(\d{2})/);return m?pad(+m[1])+':'+m[2]:s;}
+function f12(t){var a=f24(t).split(':').map(Number);return (a[0]%12||12)+':'+pad(a[1])+' '+(a[0]>=12?'م':'ص');}
+function today(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function save(times,label){
+ try{localStorage.setItem(KEY,JSON.stringify({date:today(),times:times,label:label||'موقعك'}));}catch(e){}
+}
+function load(){
+ try{var o=JSON.parse(localStorage.getItem(KEY));if(o&&o.times)return o;}catch(e){}
+ return null;
+}
+function apply(times,label){
+ window.PT=times;
+ var OR=[['Fajr','الفجر'],['Sunrise','الشروق'],['Dhuhr','الظهر'],['Asr','العصر'],['Maghrib','المغرب'],['Isha','العشاء']];
+ var strip=document.getElementById('strip');
+ if(strip)strip.innerHTML=OR.map(function(o){return '<div class="st"><small>'+o[1]+'</small><b>'+f12(times[o[0]])+'</b></div>';}).join('');
+ var cb=document.getElementById('cb');if(cb)cb.textContent=label||'موقعك';
+ var hc=document.getElementById('hhCity');if(hc)hc.textContent=label||'موقعك';
+ if(typeof tick==='function')tick();
+}
+function getTimes(lat,lon,label){
+ var api='https://api.aladhan.com/v1/timings?latitude='+lat+'&longitude='+lon+'&method=5';
+ fetch(api).then(function(r){return r.json();}).then(function(d){
+  if(!d||!d.data)return;
+  var t=d.data.timings;
+  var times={Fajr:t.Fajr,Sunrise:t.Sunrise,Dhuhr:t.Dhuhr,Asr:t.Asr,Maghrib:t.Maghrib,Isha:t.Isha};
+  save(times,label||'موقعك');apply(times,label||'موقعك');
+ }).catch(function(){});
+}
+function refresh(){
+ var c=load();
+ if(c&&c.date===today()){apply(c.times,c.label);return;}
+ if(!navigator.geolocation){getTimes(30.0444,31.2357,'القاهرة');return;}
+ navigator.geolocation.getCurrentPosition(function(p){
+  getTimes(p.coords.latitude,p.coords.longitude,'موقعك');
+ },function(){
+  var s=load();if(s)apply(s.times,s.label);else getTimes(30.0444,31.2357,'القاهرة');
+ },{enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+}
+refresh();
+setInterval(function(){
+ if(load()&&load().date!==today())refresh();
+},60000);
+setInterval(refresh,3600000);
+window.refreshDaily=refresh;
+})();
+</script>
 </body>
 </html>
