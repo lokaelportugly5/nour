@@ -69,7 +69,7 @@ small{color:#93a89c}
 <div class="row"><button class="g" onclick="goTab('home')">‹ الرئيسية</button></div>
 <h2 style="color:#fbbf24">المصحف الشريف</h2>
 <small id="qb">جاري تحميل السور...</small>
-<div class="row"><select id="ss" style="flex:1"></select><button class="b" onclick="showSurah()">اعرض</button></div>
+<div class="row"><select id="ss" style="flex:1"></select><button class="b" onclick="showSurah()" id="btnShowSurah">اعرض</button></div>
 <div class="card"><b>تلاوة صوتية</b>
 <select id="reciterSel" style="width:100%"></select>
 <div class="row" style="margin-top:8px">
@@ -257,5 +257,5 @@ check();
 setInterval(check,60000);
 })();
 </script>
-<script src="quran_loader.js"></script></body>
+<script src="quran_loader.js"></script><script src="clock.js"></script></body>
 </html>
