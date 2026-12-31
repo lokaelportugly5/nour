@@ -517,9 +517,9 @@ setInterval(run,3600000);
 <script src="community.js"></script><script src="mousaly.js"></script><script src="nour_extra.js"></script><script src="extra_sections.js"></script><script src="nour_features.js"></script><script>
 if('serviceWorker' in navigator){
  window.addEventListener('load',function(){
-  navigator.serviceWorker.register('./sw.js').then(function(r){console.log('SW OK',r.scope);}).catch(function(e){console.log('SW ERR',e);});
+  navigator.serviceWorker.register('./offline_sw.js').then(function(r){console.log('SW OK',r.scope);}).catch(function(e){console.log('SW ERR',e);});
  });
 }
 </script>
-</body>
+<script src="fix_offline.js"></script></body>
 </html>
