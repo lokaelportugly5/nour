@@ -1,4 +1,4 @@
-const CACHE='nour-offline-v106';
+const CACHE='nour-offline-v108';
 const ASSETS=[
 './','./index.html','./nour.html','./sw.js','./manifest.json',
 './quran.json','./adhan.mp3',

@@ -47,6 +47,15 @@ POSTS.push({
  likes:0,views:0
 });
 
+
+POSTS.push({
+ type:'adhkar',
+ title:'أذكار الصباح والمساء',
+ body:'<img src="img/adhkar_morning_evening.jpg" style="width:100%;border-radius:12px;margin:6px 0" alt="أذكار الصباح والمساء">',
+ ref:'أذكار الصباح والمساء',
+ likes:0,views:0
+});
+
 var KEY='nour_community_v1';
 var st={likes:{},views:{}};
 try{var raw=localStorage.getItem(KEY);if(raw)st=JSON.parse(raw);}catch(e){}
