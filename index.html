@@ -571,5 +571,59 @@ function init(){initT();initR();initRad();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<script id="offlineAudio">
+(function(){
+var RUQ=[['العفاسي','audio/ruqyah/afasy.mp3'],['المنشاوي','audio/ruqyah/minshawi.mp3'],['الحصري','audio/ruqyah/husary.mp3'],['عبد الباسط','audio/ruqyah/basit.mp3'],['أحمد النفيس','audio/ruqyah/nufais.mp3']];
+function init(){
+ var sel=document.getElementById('rqReciter'),au=document.getElementById('rqAudio');if(!sel||!au)return;
+ sel.innerHTML=RUQ.map(function(x,i){return '<option value="'+i+'">'+x[0]+'</option>';}).join('');
+ var p=document.getElementById('rqPlay'),s=document.getElementById('rqStop');
+ if(p)p.onclick=function(){au.src=RUQ[+sel.value][1];au.play().catch(function(){});};
+ if(s)s.onclick=function(){au.pause();au.currentTime=0;};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+<script id="ramadanInline">
+(function(){
+function h2g(hy,hm,hd){
+ var jd=Math.floor((11*hy+3)/30)+354*hy+30*hm+hd+1948440-385;
+ var l=jd+68569,n=Math.floor(4*l/146097);
+ l=l-Math.floor((146097*n+3)/4);
+ var i=Math.floor(4000*(l+1)/1461001);
+ l=l-Math.floor(1461*i/4)+31;
+ var j=Math.floor(80*l/2447);
+ var day=l-Math.floor(2447*j/80);
+ l=Math.floor(j/11);
+ var m=j+2-12*l;
+ var y=100*(n-49)+i+l;
+ return new Date(y,m-1,day);
+}
+function add(){
+ if(document.getElementById('ramadanBox'))return;
+ var host=document.querySelector('.home-head')||document.querySelector('.w');
+ if(!host)return;
+ var d=document.createElement('div');
+ d.id='ramadanBox';
+ d.style.cssText='background:rgba(0,0,0,.22);border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:6px 10px;margin:8px auto 0;text-align:center;color:#ffe9b8;font-weight:800;font-size:.85rem;max-width:90%';
+ host.appendChild(d);
+}
+function refresh(){
+ var now=new Date();
+ var yr=1448;
+ try{yr=parseInt(new Intl.DateTimeFormat('en-u-ca-islamic-umalqura',{year:'numeric'}).format(now).replace(/[^0-9]/g,''),10)||1448;}catch(e){}
+ var ram=h2g(yr,9,1);
+ if(ram<now)ram=h2g(yr+1,9,1);
+ var diff=Math.ceil((ram-now)/86400000);
+ add();
+ var box=document.getElementById('ramadanBox');
+ if(!box)return;
+ if(diff<=0)box.textContent='🌙 رمضان مبارك';
+ else box.textContent='🌙 باقي على رمضان: '+diff+' يوم';
+}
+function start(){add();refresh();setInterval(refresh,600000);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 </body>
 </html>
