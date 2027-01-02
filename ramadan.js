@@ -16,8 +16,8 @@ function el(){
  if(document.getElementById('ramadanBox'))return;
  var d=document.createElement('div');
  d.id='ramadanBox';
- d.style.cssText='background:#0b2a1b;border:1px solid #d4af3755;border-radius:14px;padding:10px;margin:8px 0;text-align:center;color:#fbbf24;font-weight:800';
- document.querySelector('.w').appendChild(d);
+ d.style.cssText='background:rgba(0,0,0,.22);border:1px solid rgba(212,175,55,.45);border-radius:12px;padding:6px 10px;margin:6px auto 0;text-align:center;color:#ffe9b8;font-weight:800;font-size:.85rem;max-width:90%';
+ var head=document.querySelector('.home-head')||document.querySelector('.w');head.appendChild(d);
 }
 function refresh(){
  var now=new Date();
