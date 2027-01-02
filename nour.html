@@ -571,5 +571,18 @@ function init(){initT();initR();initRad();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();
 </script>
+<script id="offlineAudio">
+(function(){
+var RUQ=[['العفاسي','audio/ruqyah/afasy.mp3'],['المنشاوي','audio/ruqyah/minshawi.mp3'],['الحصري','audio/ruqyah/husary.mp3'],['عبد الباسط','audio/ruqyah/basit.mp3'],['أحمد النفيس','audio/ruqyah/nufais.mp3']];
+function init(){
+ var sel=document.getElementById('rqReciter'),au=document.getElementById('rqAudio');if(!sel||!au)return;
+ sel.innerHTML=RUQ.map(function(x,i){return '<option value="'+i+'">'+x[0]+'</option>';}).join('');
+ var p=document.getElementById('rqPlay'),s=document.getElementById('rqStop');
+ if(p)p.onclick=function(){au.src=RUQ[+sel.value][1];au.play().catch(function(){});};
+ if(s)s.onclick=function(){au.pause();au.currentTime=0;};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
 </body>
 </html>

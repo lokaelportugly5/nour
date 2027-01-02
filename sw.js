@@ -1,4 +1,4 @@
-const CACHE='nour-offline-v100';
+const CACHE='nour-offline-v106';
 const ASSETS=[
 './','./index.html','./nour.html','./sw.js','./manifest.json',
 './quran.json','./adhan.mp3',
@@ -6,7 +6,7 @@ const ASSETS=[
 './bg.css','./clock.js','./quran_loader.js','./fix.js','./content.js',
 './community.js','./compass.js','./tasbih_fix.js','./mousaly.js',
 './nour_extra.js','./extra_sections.js','./nour_features.js',
-'./visitors.js','./autoupdate.js'
+'./visitors.js','./autoupdate.js','./audio/ruqyah/afasy.mp3','./audio/ruqyah/minshawi.mp3','./audio/ruqyah/husary.mp3','./audio/ruqyah/basit.mp3','./audio/ruqyah/nufais.mp3'
 ];
 self.addEventListener('install',e=>{
  e.waitUntil(caches.open(CACHE).then(c=>{
